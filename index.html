@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ChangeJEPA — Learning and Planning in the Space of Changes</title>
+  <meta name="description" content="How can a world model plan with just two to six numbers? Watch ChangeJEPA predict motion, compare actions, and refine plans across four visual control tasks.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="ChangeJEPA · Learning and Planning in the Space of Changes">
+  <meta property="og:description" content="A world model that learns and plans in the same space of geometric changes. Explore the method, motion demos, and results.">
+  <meta property="og:url" content="https://changejepa.github.io/">
+  <meta property="og:image" content="https://changejepa.github.io/assets/social.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://changejepa.github.io/">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.21c-3.24.7-3.92-1.38-3.92-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.05-.73.09-.71.09-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.39.97.1-.75.41-1.26.74-1.55-2.58-.29-5.3-1.29-5.3-5.74 0-1.27.46-2.31 1.2-3.13-.12-.29-.51-1.48.12-3.08 0 0 .98-.31 3.2 1.2a11.27 11.27 0 0 1 5.82 0c2.22-1.51 3.2-1.2 3.2-1.2.63 1.6.24 2.79.12 3.08.75.82 1.2 1.86 1.2 3.13 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.23c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+  <symbol id="paper" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6M8 12h8M8 16h6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.4a1.45 1.45 0 0 1 2.2-1.23l12.08 7.6a1.45 1.45 0 0 1 0 2.46L8.2 20.83A1.45 1.45 0 0 1 6 19.6Z"/></symbol>
+  <symbol id="movie" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path fill="currentColor" stroke="none" d="M10 8.1v7.8l6.3-3.9z"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+</svg>
+<header>
+  <nav aria-label="Main navigation">
+    <a href="#overview" class="brand"><img src="assets/mark.svg" alt="" width="35" height="26">ChangeJEPA</a>
+    <div class="navlinks" id="navigation"><a href="#overview">Overview</a><a href="#demo">Demo</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></div>
+    <a class="git" href="https://github.com/1e12Leon/ChangeJEPA"><svg><use href="#github"/></svg>GitHub<svg class="ar"><use href="#arrow"/></svg></a>
+    <button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></svg></button>
+  </nav>
+</header>
+<main>
+  <section id="overview" aria-labelledby="title">
+    <div class="waves" aria-hidden="true"></div>
+    <div class="lead">
+      <h1 id="title">Change<span>JEPA</span></h1>
+      <p class="subtitle">Learning and Planning in the Space of Changes</p>
+      <div class="authors">
+        <span>Liang Yao<sup>1,2</sup></span><span>Fan Liu<sup>1,2,✉</sup></span><span>Hongbo Lu<sup>3,4</sup></span><span>Xiang Gu<sup>1</sup></span><span>Yijun Shen<sup>5</sup></span><span>Chuanyi Zhang<sup>1</sup></span><span>Pai Peng<sup>4,✉</sup></span>
+      </div>
+      <div class="affils">
+        <span><sup>1</sup>Hohai University</span><span><sup>2</sup>Key Laboratory of Water Big Data Technology of the Ministry of Water Resources</span>
+        <span><sup>3</sup>Shanghai Jiao Tong University</span><span><sup>4</sup>COWARobot</span><span><sup>5</sup>East China Normal University</span>
+      </div>
+      <p class="corresp"><span>✉</span> Corresponding authors</p>
+      <div class="links">
+        <a href="https://arxiv.org/abs/2612.32781"><svg><use href="#paper"/></svg>Paper</a>
+        <a href="https://github.com/1e12Leon/ChangeJEPA"><svg><use href="#github"/></svg>Code</a>
+        <a class="primary" href="#demo"><svg><use href="#movie"/></svg>Motion demo</a>
+      </div>
+    </div>
+    <div class="wrap">
+      <a class="cover" id="watch" href="assets/video/changejepa.mp4" aria-label="Play the ChangeJEPA method overview, 1 minute 8 seconds">
+        <div class="dots"></div>
+        <div class="art" aria-hidden="true">
+          <img class="ghost far" src="assets/block.png" alt="">
+          <img class="ghost mid" src="assets/block.png" alt="">
+          <img class="ghost near" src="assets/block.png" alt="">
+          <img class="block" src="assets/block.png" alt="" fetchpriority="high">
+          <img class="ball" src="assets/ball.png" alt="">
+        </div>
+        <svg class="orbit" viewBox="0 0 1100 480" aria-hidden="true">
+          <defs>
+            <linearGradient id="trail"><stop stop-color="#eb6a4d" stop-opacity="0"/><stop offset="1" stop-color="#ffb491"/></linearGradient>
+            <linearGradient id="arc"><stop stop-color="#d0c4ff" stop-opacity="0"/><stop offset="1" stop-color="#e2dbff"/></linearGradient>
+          </defs>
+          <path d="M425 482 Q570 458 654 339" stroke="url(#trail)" stroke-width="2.2" stroke-dasharray="6 8"/>
+          <path d="M702 100 C812 -9 1019 49 1023 216" stroke="url(#arc)" stroke-width="1.7" stroke-dasharray="5 7"/>
+          <path d="M1014 207l9 13 8-14" stroke="#e2dbff" stroke-width="2"/>
+        </svg>
+        <div class="cover-copy">
+          <div class="kicker"><i></i> Method overview</div>
+          <div class="question">What should a<br>world model <em>predict?</em></div>
+          <div class="play"><span><svg><use href="#play"/></svg></span>Play video <b></b><time datetime="PT1M8S">01:08</time></div>
+        </div>
+      </a>
+    </div>
+  </section>
+  <section class="wrap section" id="demo">
+    <div class="eyebrow">Motion demo</div>
+    <h2>What changes after five actions?</h2>
+    <p class="intro">Compare the recorded motion with the model’s predictions. Select a task to play its six-second segment.</p>
+    <div class="task-switch" role="group" aria-label="Jump to a task">
+      <button data-task="0" aria-pressed="true">TwoRoom</button><button data-task="1" aria-pressed="false">PushT</button><button data-task="2" aria-pressed="false">Reacher</button><button data-task="3" aria-pressed="false">Cube</button>
+    </div>
+    <div class="demo-box">
+      <div class="demo-player">
+        <video id="motion" playsinline muted preload="metadata" poster="assets/motion.jpg" aria-label="Recorded trajectories for TwoRoom, PushT, Reacher and Cube" controls>
+          <source src="assets/video/motion-mobile.mp4" media="(max-width: 700px)" type="video/mp4">
+          <source src="assets/video/motion.mp4" type="video/mp4">
+        </video>
+        <div class="controls" hidden>
+          <button id="toggle" aria-label="Play demo"><svg><use href="#play"/></svg></button>
+          <input type="range" min="0" max="24" step="0.04" value="0" aria-label="Demo time in seconds">
+          <span id="elapsed">0:00 / 0:24</span>
+          <button id="fullscreen" aria-label="Toggle fullscreen"><svg><use href="#expand"/></svg></button>
+        </div>
+      </div>
+      <div class="demo-note"><span id="task-note">TwoRoom · The red agent moves through a doorway. Two coordinates describe its displacement.</span>
+        <a href="assets/video/motion.mp4" download aria-label="Download motion demo"><svg><use href="#download"/></svg>MP4</a>
+      </div>
+    </div>
+    <p class="fine">Each dot represents a predicted change over five actions. The diamond marks the current prediction. Color indicates the observed motion, and darker shades indicate larger predicted changes. Progress shows how much of the initial distance to the goal the agent has covered in this recording.</p>
+  </section>
+  <section id="method" class="band">
+    <div class="wrap section">
+      <div class="eyebrow">Method</div>
+      <h2>Learning and planning with motion</h2>
+      <p class="intro">A wall stays still, yet it determines which paths an agent can take. ChangeJEPA is a world model that uses the entire scene as context and predicts the motion needed to compare plans.</p>
+      <div class="steps">
+        <article><span>01</span><h3>Measure the change</h3><p>Extract positions, angles, and apparent scale from RGB frames. The difference between the current and goal measurements defines the desired change.</p></article>
+        <article><span>02</span><h3>Predict the effect</h3><p>A recurrent predictor processes five actions at a time. It accumulates motion from the initial frame and learns from the observed changes at steps 5, 10, 15, 20, and 25.</p></article>
+        <article><span>03</span><h3>Plan and correct</h3><p>Retrieve a similar training sequence. Use the cross-entropy method to search for actions that match the goal change. Observe the result and correct any remaining error.</p></article>
+      </div>
+      <a href="assets/method.png" class="diagram" target="_blank" rel="noopener" aria-label="Open the full method figure"><img width="1968" height="636" src="assets/method.png" alt="The model accumulates motion over action blocks. The target branch measures changes for training and planning relative to the same current observation."><span><svg><use href="#arrow"/></svg></span></a>
+    </div>
+  </section>
+  <section id="results" class="wrap section">
+    <div class="eyebrow">Results</div>
+    <h2>Visual planning success</h2>
+    <p class="intro">ChangeJEPA reaches the goal in <strong>97.81%</strong> of trials on average, using two to six predicted values per horizon. Each trial allows up to 50 actions.</p>
+    <div class="score-table">
+      <table>
+        <caption>Planning success (%) by task. Click a column heading to sort.</caption>
+        <thead><tr><th>Method</th><th><button>TwoRoom</button></th><th><button>PushT</button></th><th><button>Reacher</button></th><th><button>Cube</button></th><th aria-sort="descending"><button>Mean</button></th></tr></thead>
+        <tbody>
+          <tr class="ours"><th>ChangeJEPA</th><td>99.78<small> ± 0.34</small></td><td>96.89<small> ± 1.00</small></td><td>100.00<small> ± 0.00</small></td><td>94.56<small> ± 1.42</small></td><td>97.81<small> ± 0.29</small></td></tr>
+          <tr><th>Res-JEPA</th><td>100.00</td><td>89.40</td><td>84.00</td><td>95.40</td><td>92.20</td></tr>
+          <tr><th>Fast-LeWM</th><td>98.00</td><td>96.00</td><td>88.00</td><td>80.00</td><td>90.50</td></tr>
+          <tr><th>Delta-JEPA</th><td>100.00</td><td>89.07</td><td>81.33</td><td>79.27</td><td>87.42</td></tr>
+          <tr><th>LeWM</th><td>87.00</td><td>96.00</td><td>86.00</td><td>74.00</td><td>85.75</td></tr>
+          <tr><th>DINO-WM</th><td>100.00</td><td>74.00</td><td>79.00</td><td>86.00</td><td>84.75</td></tr>
+          <tr><th>PLDM</th><td>97.00</td><td>78.00</td><td>78.00</td><td>65.00</td><td>79.50</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">Results from the <a href="https://github.com/1e12Leon/ChangeJEPA#results">December 26 revision</a>. ChangeJEPA uses 150 held-out pairs per task. We report the mean and sample standard deviation across six fits, averaging tasks within each fit. Baseline numbers come from the respective papers. <a href="https://arxiv.org/abs/2612.32781v1">arXiv v1</a> reports earlier experiments.</p>
+  </section>
+  <section class="wrap section" id="citation">
+    <div class="citation-head"><h2>Citation</h2><button id="copy-btn"><svg><use href="#copy"/></svg><span aria-live="polite">Copy BibTeX</span></button></div>
+    <pre><code id="bib">@misc{yao2026changejepa,
+  title         = {{ChangeJEPA}: Learning and Planning in the Space of Changes},
+  author        = {Liang Yao and Fan Liu and Hongbo Lu and Xiang Gu and
+                   Yijun Shen and Chuanyi Zhang and Pai Peng},
+  year          = {2026},
+  eprint        = {2612.32781},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.32781}
+}</code></pre>
+  </section>
+</main>
+<footer><div class="wrap"><a href="#overview" class="brand"><img width="32" height="24" src="assets/mark.svg" alt="">ChangeJEPA</a><a href="https://arxiv.org/abs/2612.32781">Paper</a><a href="https://github.com/1e12Leon/ChangeJEPA">Code</a><a href="https://github.com/1e12Leon/ChangeJEPA/issues">Contact <svg class="ar"><use href="#arrow"/></svg></a></div></footer>
+<dialog aria-label="ChangeJEPA method video" id="player">
+  <div class="player-actions">
+    <a download href="assets/video/changejepa.mp4"><svg><use href="#download"/></svg>Download MP4</a>
+    <button aria-label="Close video" id="close"><svg><use href="#cross"/></svg></button>
+  </div>
+  <video src="assets/video/changejepa.mp4" controls playsinline preload="none" aria-label="ChangeJEPA method overview"><track kind="captions" srclang="en" src="assets/video/changejepa.vtt" label="English"></video>
+</dialog>
+</body>
+</html>
