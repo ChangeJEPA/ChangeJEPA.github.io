@@ -16,7 +16,10 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="experiments.css">
   <script src="app.js" defer></script>
+  <script src="results.js" defer></script>
+  <script src="experiments.js" defer></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -125,13 +128,24 @@
       <a href="assets/method.png" class="diagram" target="_blank" rel="noopener" aria-label="Open the full method figure"><img width="1968" height="636" src="assets/method.png" alt="The model accumulates motion over action blocks. The target branch measures changes for training and planning relative to the same current observation."><span><svg><use href="#arrow"/></svg></span></a>
     </div>
   </section>
-  <section id="results" class="wrap section">
-    <div class="eyebrow">Results</div>
+  <div id="results">
+    <div class="chapter-bar" role="navigation" aria-label="Experiments">
+      <div class="chapters">
+        <a href="#benchmark">Main results</a>
+        <a href="#ablation">Ablations</a>
+        <a href="#efficiency">Efficiency</a>
+        <a href="#counterfactual">Action order</a>
+        <a href="#generalization">Generalization</a>
+        <a href="#interpretability">Occlusion</a>
+      </div>
+    </div>
+    <section id="benchmark" class="wrap section">
+    <div class="eyebrow">Main results</div>
     <h2>Visual planning success</h2>
     <p class="intro">ChangeJEPA reaches the goal in <strong>97.81%</strong> of trials on average, using two to six predicted values per horizon. Each trial allows up to 50 actions.</p>
     <div class="score-table">
       <table>
-        <caption>Planning success (%) by task. Click a column heading to sort.</caption>
+        <caption>Planning success (%) with published baselines. Select a column heading to sort.</caption>
         <thead><tr><th>Method</th><th><button>TwoRoom</button></th><th><button>PushT</button></th><th><button>Reacher</button></th><th><button>Cube</button></th><th aria-sort="descending"><button>Mean</button></th></tr></thead>
         <tbody>
           <tr class="ours"><th>ChangeJEPA</th><td>99.78<small> ± 0.34</small></td><td>96.89<small> ± 1.00</small></td><td>100.00<small> ± 0.00</small></td><td>94.56<small> ± 1.42</small></td><td>97.81<small> ± 0.29</small></td></tr>
@@ -144,7 +158,113 @@
         </tbody>
       </table>
     </div>
-  </section>
+    </section>
+    <section id="ablation" class="band">
+      <div class="wrap section">
+        <div class="eyebrow">Ablation studies</div>
+        <h2>Why predict changes?</h2>
+        <p class="intro">With retrieval and the search budget held fixed, predicting geometric changes beats feature residuals by <strong>6.09 percentage points</strong> on average.</p>
+        <div class="scope" role="group" aria-label="Task for ablation studies"></div>
+        <div class="analysis-grid">
+          <article class="plot">
+            <h3>Prediction target</h3>
+            <p>Planning success (%) · mean ± SD</p>
+            <div id="targets" class="bars"></div>
+            <p id="target-note" class="insight" aria-live="polite"></p>
+          </article>
+          <article class="plot">
+            <h3>Model components</h3>
+            <p>Planning success (%) · mean ± SD</p>
+            <div id="components" class="bars"></div>
+            <p class="insight">The joint predictor learns both motion and features. ChangeJEPA drops the auxiliary feature loss.</p>
+          </article>
+        </div>
+        <p class="fine">The component study starts from our LeWM reproduction. The next three rows share the same predictor weights. Visual feedback replaces the predicted update with a new measurement from the image.</p>
+      </div>
+    </section>
+    <section id="efficiency" class="wrap section">
+      <div class="eyebrow">Data &amp; computation</div>
+      <h2>How far can 10% of the data go?</h2>
+      <p class="intro">With one tenth of the training data, ChangeJEPA reaches <strong>95.69%</strong> mean success. Our LeWM reproduction reaches 83.72% with the full dataset.</p>
+      <div class="scope" role="group" aria-label="Task for efficiency measurements"></div>
+      <div class="efficiency-grid">
+        <article class="plot curve">
+          <div class="curve-heading">
+            <h3>Planning success (%)</h3>
+            <div class="legend"><span>ChangeJEPA</span><span>LeWM</span></div>
+          </div>
+          <div id="curve-plot"></div>
+          <div class="axis-title">Training data</div>
+          <div id="curve-values" aria-live="polite"></div>
+        </article>
+        <article class="timing">
+          <h3>Time to first plan</h3>
+          <div class="factor"><strong id="speedup">3.95×</strong> speedup</div>
+          <div id="times" class="bars"></div>
+          <p>Timings on NVIDIA L20 GPUs include image processing and the initial CEM search. They exclude subsequent corrections.</p>
+        </article>
+      </div>
+      <div class="sizes">
+        <h3>Model size <span>Parameters, in millions</span></h3>
+        <div><b>0.096M</b><span>ChangeJEPA predictor</span></div>
+        <div><b>11.584M</b><span>LeWM predictor</span></div>
+        <div><b>6.546M</b><span>ChangeJEPA total</span></div>
+        <div><b>18.035M</b><span>LeWM total</span></div>
+      </div>
+      <p class="fine">Both models use the same training subsets and test pairs. For ChangeJEPA, each fraction applies to encoder training, predictor fitting and the retrieval library. Shading shows one standard deviation.</p>
+    </section>
+    <section id="counterfactual">
+      <div class="wrap section">
+        <div class="eyebrow">Counterfactual action selection · PushT</div>
+        <h2>Same actions, <em>different order</em></h2>
+        <p class="intro">Both orders bring the blue pusher to nearly the same spot, but the T ends up in different places. Switch goals to see which order each score selects.</p>
+        <div class="action-board">
+          <div class="action-controls">
+            <div><span>Example</span><div class="scope" id="case" role="group" aria-label="Action example"></div></div>
+            <div><span>Choose a goal</span><div class="scope" id="goal" role="group" aria-label="Desired outcome"></div></div>
+          </div>
+          <div id="orders" aria-live="polite"></div>
+          <p id="outcome"></p>
+          <p class="order-key">Each arrow represents five actions. The last block stays fixed.</p>
+        </div>
+        <div class="paired-stats">
+          <div><b>61.97%</b><span>Feature scoring</span></div>
+          <div><b>90.24%</b><span>Change scoring</span></div>
+          <p>Across 14,057 pairs from 109 starting states, a pair counts as correct only if the scorer selects the right order for both goals. We keep the same joint predictor and change only the scoring rule.</p>
+        </div>
+      </div>
+    </section>
+    <section id="generalization" class="wrap section">
+      <div class="eyebrow">Zero-shot generalization</div>
+      <h2>What if the scene looks different?</h2>
+      <p class="intro">We recolor the task object or add moving distractors to the observations and goal. The physics and success conditions stay fixed. Neither model receives extra training.</p>
+      <div class="scope" role="group" aria-label="Task for visual perturbations"></div>
+      <div class="robust-head">
+        <h3>Planning success (%)</h3>
+        <div class="legend"><span>ChangeJEPA</span><span>LeWM</span></div>
+      </div>
+      <div id="conditions"></div>
+      <p id="condition-note" class="fine" aria-live="polite"></p>
+    </section>
+    <section id="interpretability" class="band">
+      <div class="wrap section">
+        <div class="eyebrow">Visual interpretability</div>
+        <h2>Which regions affect the prediction?</h2>
+        <p class="intro">We hide one 14 × 14 pixel patch at a time and measure how much the five-step prediction changes. Compare the two sensitivity maps with the motion visible in the RGB difference.</p>
+        <div class="scope" role="group" aria-label="Task for patch occlusion"></div>
+        <div class="map-view">
+          <div id="maps"></div>
+          <div class="map-tools">
+            <button type="button" id="cycle" aria-label="Play intervals"><svg><use href="#play"/></svg></button>
+            <div class="scope" id="intervals" role="group" aria-label="Five-action interval"></div>
+            <div class="thermal">Low <i></i> High</div>
+          </div>
+        </div>
+        <p class="fine" id="map-note"></p>
+        <p class="fine">Warmer colors mark stronger responses within each map. The maps have independent scales. Across 3,000 intervals, both models show similar spatial alignment with RGB differences (mean cosine similarity of 0.364 for LeWM and 0.362 for ChangeJEPA).</p>
+      </div>
+    </section>
+  </div>
   <section class="wrap section" id="citation">
     <div class="citation-head"><h2>Citation</h2><button id="copy-btn"><svg><use href="#copy"/></svg><span aria-live="polite">Copy BibTeX</span></button></div>
     <pre><code id="bib">@misc{yao2026changejepa,
