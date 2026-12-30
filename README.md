@@ -1,6 +1,6 @@
 # ChangeJEPA
 
-[Project page](https://changejepa.github.io/) · [Paper](https://arxiv.org/abs/2612.32781) · [Research code](https://github.com/1e12Leon/ChangeJEPA)
+[Project page](https://changejepa.github.io/) · [Paper](https://arxiv.org/abs/2612.32781) · [Research code](https://github.com/1e12Leon/ChangeJEPA) · [Pretrained models](https://huggingface.co/1e12Leon/ChangeJEPA)
 
 This repository hosts the project page for *ChangeJEPA: Learning and Planning in the Space of Changes*. GitHub Pages serves the root of the `main` branch. No build step is required.
 
